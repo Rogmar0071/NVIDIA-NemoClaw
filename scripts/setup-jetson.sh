@@ -50,7 +50,7 @@ configure_jetson_host() {
   case "$jetpack_version" in
     jp6)
       "${SUDO[@]}" update-alternatives --set iptables /usr/sbin/iptables-legacy
-      "${SUDO[@]}" sed -i '/"iptables": false,/d; /"bridge": "none"/d; s/"default-runtime": "nvidia",/"default-runtime": "nvidia"/' /etc/docker/daemon.json
+      "${SUDO[@]}" sed -i '/"iptables": false,/d; /"bridge": "none"/d' /etc/docker/daemon.json
       ;;
     jp7)
       # JP7 (Thor) does not need iptables or Docker daemon.json changes.
